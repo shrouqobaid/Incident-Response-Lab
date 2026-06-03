@@ -1,6 +1,4 @@
-<<<<<<< HEAD
-# Incident-Response-Lab
-=======
+
 
 # 🛡️ مختبر التحقيق الجنائي الرقمي والاستجابة للحوادث- Incident Response lab
 
