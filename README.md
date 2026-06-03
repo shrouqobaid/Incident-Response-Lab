@@ -32,12 +32,13 @@
 
 #### أولاً: تحليل الشبكة (Wireshark Analysis)
 1. **إنشاء الاتصال (Connection Establishment):** تم رصد عملية المصافحة الثلاثية (TCP Three-Way Handshake) بين الجهاز الداخلي والخادم الخبيث الخارجي.
+![عملية المصافحة الثلاثية TCP](screenshots/Wireshark_Analysis/tcp-handshake.png)
 
 2. **طلب الملف الخبيث (HTTP GET Request):** كشف تحليل الحزم عن قيام الجهاز بإرسال طلب GET مشبوه لتحميل حزمة خبيثة.
-![طلب تحميل الملف الخبيث HTTP GET](screenshots/Wireshark%20Analysis/http-get-request.png)
+![طلب تحميل الملف الخبيث HTTP GET](screenshots/Wireshark_Analysis/http-get-request.png)
 
 3. **تأكيد تحميل الحمولة (Payload Delivery):** تؤكد الحزمة رقم #498 وصول الملف بنجاح واستلام استجابة HTTP 200 OK لملف مضغوط تنفيذي (application/gzip).
-![تأكيد تحميل الملف بنجاح 200 OK](screenshots/Wireshark%20Analysis/payload-delivery-200ok.png)
+![تأكيد تحميل الملف بنجاح 200 OK](screenshots/Wireshark_Analysis/payload-delivery-200ok.png)
 
 
 #### ثانياً: تحليل السجلات وهندسة الكشف (Splunk SIEM)
