@@ -17,7 +17,6 @@
 
 ![التحقق من الهاش الرقمي للأدلة](screenshots/pcap-zip-hash-verification.png)
 
-
 ---
 
 ### المرحلة 1: التنبيه الأمني الأولي (Initial Alert)
@@ -33,7 +32,6 @@
 
 #### أولاً: تحليل الشبكة (Wireshark Analysis)
 1. **إنشاء الاتصال (Connection Establishment):** تم رصد عملية المصافحة الثلاثية (TCP Three-Way Handshake) بين الجهاز الداخلي والخادم الخبيث الخارجي.
-![عملية المصافحة الثلاثية TCP](screenshots/Wireshark%20Analysis/tcp-handshake.png)
 
 2. **طلب الملف الخبيث (HTTP GET Request):** كشف تحليل الحزم عن قيام الجهاز بإرسال طلب GET مشبوه لتحميل حزمة خبيثة.
 ![طلب تحميل الملف الخبيث HTTP GET](screenshots/Wireshark%20Analysis/http-get-request.png)
@@ -44,13 +42,14 @@
 
 #### ثانياً: تحليل السجلات وهندسة الكشف (Splunk SIEM)
 1. **رفع البيانات الأساسية:** تم رفع سجلات الشبكة (إجمالي 502 حدثاً) والتأكد من اكتمالها داخل الفهرس المخصص.
-![إجمالي السجلات المرفوعة في Splunk](screenshots/Splunk%20Investigation/ingested-events-count.png)
+![إجمالي السجلات المرفوعة في Splunk](screenshots/Splunk_Investigation/ingested-events-count.png)
 
 2. **تحليل النمط الزمني للاتصال (Beaconing):** من خلال تجميع البيانات زمنياً، تم اكتشاف اتصال عالي الكثافة ومتكرر بشكل مؤتمت مع العنوان الخارجي 188.166.154.118.
-![التحليل الزمني للاتصال الكثيف Timechart](screenshots/Splunk%20Investigation/events-timechart-analysis.png)
+![التحليل الزمني للاتصال الكثيف Timechart](screenshots/Splunk_Investigation/events-timechart-analysis.png)
 
 3. **البحث عن النطاقات الخبيثة:** تم بناء استعلامات للبحث عن النطاقات المعروفة المرتبطة بالبنية التحتية لـ Remcos RAT مثل otectagain.top.
-![البحث عن النطاقات الخبيثة في Splunk](screenshots/Splunk%20Investigation/malicious-domains-search.png)
+![البحث عن النطاقات الخبيثة في Splunk](screenshots/Splunk_Investigation/malicious-domains-search.png)
+
 
 ---
 
