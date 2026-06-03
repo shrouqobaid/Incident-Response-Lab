@@ -15,7 +15,8 @@
     * **نوع الملف:** Packet Capture (PCAP)
     * **قيمة الـ SHA-256 Hash:** `de4037e31d52e937a01784dd9a718d7ee0935f3`
 
-![التحقق من الهاش الرقمي للأدلة](./screenshots/00-pcap-zip-hash-verification.png)
+![التحقق من الهاش الرقمي للأدلة](screenshots/pcap-zip-hash-verification.png)
+
 
 ---
 
@@ -32,13 +33,14 @@
 
 #### أولاً: تحليل الشبكة (Wireshark Analysis)
 1. **إنشاء الاتصال (Connection Establishment):** تم رصد عملية المصافحة الثلاثية (TCP Three-Way Handshake) بين الجهاز الداخلي والخادم الخبيث الخارجي.
-![عملية المصافحة الثلاثية TCP](./screenshots/01-tcp-handshake.png)
+![عملية المصافحة الثلاثية TCP](screenshots/Wireshark%20Analysis/tcp-handshake.png)
 
 2. **طلب الملف الخبيث (HTTP GET Request):** كشف تحليل الحزم عن قيام الجهاز بإرسال طلب GET مشبوه لتحميل حزمة خبيثة.
-![طلب تحميل الملف الخبيث HTTP GET](./screenshots/02-http-get-request.png)
+![طلب تحميل الملف الخبيث HTTP GET](screenshots/Wireshark%20Analysis/http-get-request.png)
 
 3. **تأكيد تحميل الحمولة (Payload Delivery):** تؤكد الحزمة رقم #498 وصول الملف بنجاح واستلام استجابة HTTP 200 OK لملف مضغوط تنفيذي (application/gzip).
-![تأكيد تحميل الملف بنجاح 200 OK](./screenshots/03-payload-delivery-200ok.png)
+![تأكيد تحميل الملف بنجاح 200 OK](screenshots/Wireshark%20Analysis/payload-delivery-200ok.png)
+
 
 #### ثانياً: تحليل السجلات وهندسة الكشف (Splunk SIEM)
 1. **رفع البيانات الأساسية:** تم رفع سجلات الشبكة (إجمالي 502 حدثاً) والتأكد من اكتمالها داخل الفهرس المخصص.
@@ -84,26 +86,27 @@ To align this investigation with industry standards, the observed attacker behav
 
 التعافي (Recovery): استعادة النظام من نسخة احتياطية سليمة، وتكثيف المراقبة الأمنية على الجهاز لمدة 72 ساعة للتأكد من زوال الأثر.
  
---- 
+
+ 
 
 ### الدروس المستفادة (Lessons Learned)
 أظهر هذا التحقيق الأهمية البالغة لـ "الرؤية الشاملة للشبكة" (Network Visibility)، والدور الحاسم الذي يلعبه المحقق الأمني في البحث الاستباقي عن التهديدات (Threat Hunting). إن الكشف المبكر عن سلوكيات الاتصال المؤتمت (C2 Beaconing) يسهم في إحباط الهجمات قبل تشفير البيانات أو تسريبها.
 
+---
 
 ###  الهيكل التنظيمي للمشروع (Interactive Directory)
 
 > [!TIP]
 > جميع المجلدات أدناه تحتوي على توثيق تفصيلي لكل مرحلة. يمكنك النقر على اسم المجلد للانتقال مباشرة.
 
-| القسم | الوصف |
+| القسم | الوصف التقني |
 | :--- | :--- |
-| 📄 **[README.md](README.md)** | التقرير الرئيسي الشامل للمشروع. |
-| 🖼️ **[screenshots/](screenshots/)** | لقطات الشاشة الموثقة لجميع مراحل التحقيق. |
-| 📦 **[pcap/](pcap/)** | ملفات الأدلة الرقمية والتحقق من الهاش الرقمي. |
-| 📑 **[IOC-Report/](IOC-Report/)** | تقرير مؤشرات الاختراق (IPs, Domains, Hashes). |
-| ⏳ **[Incident-Timeline/](Incident-Timeline/)** | الجدول الزمني التفصيلي للهجوم من البداية وحتى الاستجابة. |
-| 🗺️ **[MITRE-Mapping/](MITRE-Mapping/)** | مطابقة أنشطة المهاجم مع مصفوفة MITRE ATT&CK العالمية. |
-| 🔍 **[Detection-Opportunities/](Detection-Opportunities/)** | استعلامات الكشف (SPL) وفرص تحسين الأنظمة الدفاعية. |
-| 🛡️ **[Response-Actions/](Response-Actions/)** | إجراءات الاستجابة الفورية (عزل، استئصال، وتعافي). |
-| 🎓 **[Lessons-Learned/](Lessons-Learned/)** | الدروس المستفادة والتوصيات الأمنية النهائية. |
->>>>>>> f3a69fe (Enhance README structure with hyperlinks)
+| 📄 **[README.md](README.md)** | التقرير الرئيسي الشامل للمشروع (الذي تشاهده الآن). |
+| 🖼️ **[screenshots/](screenshots/)** | لقطات الشاشة الموثقة للتحقيق كاملة. |
+| 📦 **[pcap/](pcap/)** | ملفات الأدلة الرقمية والتحقق من الهاش الرقمي لـ Remcos RAT. |
+| 📑 **[IOC-Report/](IOC-Report/)** | تقرير مؤشرات الاختراق المستخرجة (IPs, Domains, Hashes). |
+| ⏳ **[Incident-Timeline/](Incident-Timeline/)** | الجدول الزمني للهجوم (من رصد التنبيه الأول وحتى الاستجابة). |
+| 🗺️ **[MITRE-Mapping/](MITRE-Mapping/)** | مطابقة أنشطة المهاجم مع تكتيكات مصفوفة MITRE ATT&CK. |
+| 🔍 **[Detection-Opportunities/](Detection-Opportunities/)** | استعلامات الكشف المتقدمة (SPL) وفرص تحسين الدفاعات. |
+| 🛡️ **[Response-Actions/](Response-Actions/)** | إجراءات الاستجابة الفورية (عزل الجهاز المصاب واستئصال التهديد). |
+| 🎓 **[Lessons-Learned/](Lessons-Learned/)** | الدروس المستفادة والتوصيات الأمنية لحماية البيئة الرقمية مستقبلاً. |
