@@ -19,10 +19,12 @@
 
 ### المرحلة 1: التنبيه الأمني الأولي (Initial Alert)
 بدأ التحقيق بناءً على تنبيه عالي الخطورة تم استلامه في مركز العمليات الأمنية (SOC):
+
 * **اسم التنبيه (Alert Name):** Suspicious Outbound Connection
 * **مستوى الخطورة (Severity):** High
 * **الجهاز المصاب (Source Host):** WIN-01
-* **وقت الرصد (Detection Time):** 09:15 AM
+* **وقت الرصد (Detection Time):** 2022-03-21 09:15 AM
+
 
 ---
 
