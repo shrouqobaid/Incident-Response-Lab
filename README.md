@@ -44,13 +44,13 @@
 
 #### ثانياً: تحليل السجلات وهندسة الكشف (Splunk SIEM)
 1. **رفع البيانات الأساسية:** تم رفع سجلات الشبكة (إجمالي 502 حدثاً) والتأكد من اكتمالها داخل الفهرس المخصص.
-![إجمالي السجلات المرفوعة في Splunk](./screenshots/04-splunk-ingested-events-count.png)
+![إجمالي السجلات المرفوعة في Splunk](screenshots/Splunk%20Investigation/ingested-events-count.png)
 
 2. **تحليل النمط الزمني للاتصال (Beaconing):** من خلال تجميع البيانات زمنياً، تم اكتشاف اتصال عالي الكثافة ومتكرر بشكل مؤتمت مع العنوان الخارجي 188.166.154.118.
-![التحليل الزمني للاتصال الكثيف Timechart](./screenshots/05-splunk-events-timechart-analysis.png)
+![التحليل الزمني للاتصال الكثيف Timechart](screenshots/Splunk%20Investigation/events-timechart-analysis.png)
 
 3. **البحث عن النطاقات الخبيثة:** تم بناء استعلامات للبحث عن النطاقات المعروفة المرتبطة بالبنية التحتية لـ Remcos RAT مثل otectagain.top.
-![البحث عن النطاقات الخبيثة في Splunk](./screenshots/07-splunk-malicious-domains-search.png)
+![البحث عن النطاقات الخبيثة في Splunk](screenshots/Splunk%20Investigation/malicious-domains-search.png)
 
 ---
 
